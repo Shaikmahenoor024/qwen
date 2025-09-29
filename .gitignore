@@ -28,6 +28,7 @@ storage/
 samples/
 !.gitignore
 !requirements.txt
+!modal_wangp_single.py
 .DS_Store
 *DS_Store
 google/

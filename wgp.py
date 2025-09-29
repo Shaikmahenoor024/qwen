@@ -1847,8 +1847,12 @@ for f, s in [("ckpts/Florence2/modeling_florence2.py", 127287)]:
     except: pass
 
 models_def = {}
-family_handlers = ["models.wan.wan_handler", "models.wan.df_handler", "models.hyvideo.hunyuan_handler", "models.ltx_video.ltxv_handler", "models.flux.flux_handler", "models.qwen.qwen_handler"]
+# Only include Qwen handler instead of all handlers
+family_handlers = ["models.qwen.qwen_handler"]
 
+# Only load Qwen-related model definitions
+models_def_paths =  glob.glob( os.path.join("defaults", "*qwen*.json") ) + glob.glob( os.path.join("finetunes", "*qwen*.json") ) 
+models_def_paths.sort()
 
 # only needed for imported old settings files
 model_signatures = {"t2v": "text2video_14B", "t2v_1.3B" : "text2video_1.3B",   "fun_inp_1.3B" : "Fun_InP_1.3B",  "fun_inp" :  "Fun_InP_14B", 
@@ -1874,7 +1878,10 @@ def map_family_handlers(family_handlers):
         models_eqv_map.update(eq_map); models_comp_map.update(comp_map)
     return base_types_handlers, families_infos, models_eqv_map, models_comp_map
 
+# Only include Qwen handler instead of all handlers
+family_handlers = ["models.qwen.qwen_handler"]
 model_types_handlers, families_infos,  models_eqv_map, models_comp_map = map_family_handlers(family_handlers)
+
 
 def get_base_model_type(model_type):
     model_def = get_model_def(model_type)
@@ -2260,7 +2267,8 @@ def init_model_def(model_type, model_def):
     return default_model_def
 
 
-models_def_paths =  glob.glob( os.path.join("defaults", "*.json") ) + glob.glob( os.path.join("finetunes", "*.json") ) 
+# Only load Qwen-related model definitions instead of all definitions
+models_def_paths =  glob.glob( os.path.join("defaults", "*qwen*.json") ) + glob.glob( os.path.join("finetunes", "*qwen*.json") ) 
 models_def_paths.sort()
 for file_path in models_def_paths:
     model_type = os.path.basename(file_path)[:-5]
@@ -2284,6 +2292,7 @@ for file_path in models_def_paths:
         model_def= init_model_def(model_type, model_def)
         models_def[model_type] = model_def # replace with full def
         model_def["settings"] = settings
+
 
 model_types = models_def.keys()
 displayed_model_types= []
@@ -9662,7 +9671,9 @@ def create_ui():
     if UI_theme == "gradio":
         theme = None
     else:
-        theme = gr.themes.Soft(font=["Verdana"], primary_hue="sky", neutral_hue="slate", text_size="md")
+        # Fix for basedpyright(reportPrivateImportUsage) - explicitly import themes
+        from gradio.themes import Soft
+        theme = Soft(font=["Verdana"], primary_hue="sky", neutral_hue="slate", text_size="md")
 
     js = """
     function() {

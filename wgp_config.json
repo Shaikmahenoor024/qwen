@@ -1,0 +1,26 @@
+{
+    "attention_mode": "auto",
+    "transformer_types": [],
+    "transformer_quantization": "int8",
+    "text_encoder_quantization": "int8",
+    "save_path": "outputs",
+    "image_save_path": "outputs",
+    "compile": "",
+    "metadata_type": "metadata",
+    "boost": 1,
+    "clear_file_list": 5,
+    "vae_config": 0,
+    "profile": 4,
+    "preload_model_policy": [],
+    "UI_theme": "default",
+    "video_output_codec": "libx264_8",
+    "image_output_codec": "jpeg_95",
+    "last_model_per_family": {
+        "qwen": "qwen_image_edit_plus_20B"
+    },
+    "last_model_type": "qwen_image_edit_plus_20B",
+    "last_resolution_choice": "1024x1024",
+    "last_resolution_per_group": {
+        "720p": "1024x1024"
+    }
+}
